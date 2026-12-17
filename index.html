@@ -1,59 +1,398 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e8f2ef"><meta name="description" content="A local air quality outlook and outdoor activity planner.">
-  <link rel="canonical" href="https://airkind-swart.vercel.app/">
-  <meta property="og:url" content="https://airkind-swart.vercel.app/"><meta property="og:title" content="AirKind — Local Air & Health Planner"><meta property="og:description" content="Plan your day around local air quality and weather with AirKind.">
-  <title>AirKind — Local Air & Health Planner</title><link rel="stylesheet" href="/styles.css">
-</head>
-<body>
-  <div class="weather-bg" data-condition="clear" data-time="day" aria-hidden="true"><div class="weather-sky"></div><div class="weather-particles"></div></div>
-  <header class="topbar">
-    <a class="brand" href="#top" aria-label="AirKind home"><span class="brand-mark">A</span> AirKind</a>
-    <div class="top-actions"><a class="about-link" href="#about">How it works <span>↗</span></a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">☾</button></div>
-  </header>
-  <main id="top">
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow">BREATHE A LITTLE EASIER</p>
-        <h1>Plan your day<br>around the <em>air.</em></h1>
-        <p class="hero-sub">A simple local air-quality outlook, with practical activity guidance for the people who matter to you.</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#e8f2ef" />
+    <meta
+      name="description"
+      content="A local air quality outlook and outdoor activity planner."
+    />
+    <link rel="canonical" href="https://airkind-swart.vercel.app/" />
+    <meta property="og:url" content="https://airkind-swart.vercel.app/" />
+    <meta property="og:title" content="AirKind — Local Air & Health Planner" />
+    <meta
+      property="og:description"
+      content="Plan your day around local air quality and weather with AirKind."
+    />
+    <title>AirKind — Local Air & Health Planner</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div
+      class="weather-bg"
+      data-condition="clear"
+      data-time="day"
+      aria-hidden="true"
+    >
+      <div class="weather-sky"></div>
+      <div class="weather-particles"></div>
+    </div>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="AirKind home"
+        ><span class="brand-mark">A</span> AirKind</a
+      >
+      <div class="top-actions">
+        <a class="about-link" href="#about">How it works <span>↗</span></a
+        ><button
+          class="theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Switch to dark theme"
+          title="Switch theme"
+        >
+          ☾
+        </button>
       </div>
-    </section>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">BREATHE A LITTLE EASIER</p>
+          <h1>Plan your day<br />around the <em>air.</em></h1>
+          <p class="hero-sub">
+            A simple local air-quality outlook, with practical activity guidance
+            for the people who matter to you.
+          </p>
+        </div>
+      </section>
 
-    <section class="search-card" aria-label="Find your local air quality">
-      <div class="search-heading"><div><p class="eyebrow">YOUR NEIGHBORHOOD</p><h2>Where should we check?</h2></div></div>
-      <form id="search-form" autocomplete="off">
-        <label class="search-wrap"><span class="pin">⌖</span><input id="city" type="search" placeholder="Search any city or town" aria-label="City or town" minlength="1" maxlength="100" required></label>
-        <button class="primary-button" type="submit">Find my air <span>→</span></button>
-      </form>
-      <div class="location-actions"><button class="location-button" id="use-location" type="button"><span>◎</span> Use my location</button><span>Browser asks before sharing your location.</span></div>
-      <details class="coordinate-search"><summary>Search using coordinates</summary><form id="coordinate-form"><label>Latitude<input id="latitude" type="number" step="any" min="-90" max="90" placeholder="28.6139" required></label><label>Longitude<input id="longitude" type="number" step="any" min="-180" max="180" placeholder="77.2090" required></label><button type="submit" class="secondary-button">Use coordinates →</button></form></details>
-      <div id="suggestions" class="suggestions" role="listbox" aria-label="Location results" hidden></div>
-      <div class="profile-row"><label id="profile-label">Plan guidance for</label><div class="profile-control"><button id="profile-button" class="profile-button" type="button" aria-haspopup="listbox" aria-expanded="false"><span>Most people</span><span aria-hidden="true">⌄</span></button><div id="profile-menu" class="profile-menu" role="listbox" aria-labelledby="profile-label" hidden><button type="button" role="option" data-value="general">Most people</button><button type="button" role="option" data-value="asthma">Someone with asthma</button><button type="button" role="option" data-value="heart_lung">Heart or lung condition</button><button type="button" role="option" data-value="child_older">A child or older adult</button><button type="button" role="option" data-value="pregnancy">Pregnancy</button></div></div><span class="privacy-note">Preference isn’t saved.</span></div>
-    </section>
+      <section class="search-card" aria-label="Find your local air quality">
+        <div class="search-heading">
+          <div>
+            <p class="eyebrow">YOUR NEIGHBORHOOD</p>
+            <h2>Where should we check?</h2>
+          </div>
+        </div>
+        <form id="search-form" autocomplete="off">
+          <label class="search-wrap"
+            ><span class="pin">⌖</span
+            ><input
+              id="city"
+              type="search"
+              placeholder="Search any city or town"
+              aria-label="City or town"
+              minlength="1"
+              maxlength="100"
+              required
+          /></label>
+          <button class="primary-button" type="submit">
+            Find my air <span>→</span>
+          </button>
+        </form>
+        <div class="location-actions">
+          <button class="location-button" id="use-location" type="button">
+            <span>◎</span> Use my location</button
+          ><span>Browser asks before sharing your location.</span>
+        </div>
+        <details class="coordinate-search">
+          <summary>Search using coordinates</summary>
+          <form id="coordinate-form">
+            <label
+              >Latitude<input
+                id="latitude"
+                type="number"
+                step="any"
+                min="-90"
+                max="90"
+                placeholder="28.6139"
+                required /></label
+            ><label
+              >Longitude<input
+                id="longitude"
+                type="number"
+                step="any"
+                min="-180"
+                max="180"
+                placeholder="77.2090"
+                required /></label
+            ><button type="submit" class="secondary-button">
+              Use coordinates →
+            </button>
+          </form>
+        </details>
+        <div
+          id="suggestions"
+          class="suggestions"
+          role="listbox"
+          aria-label="Location results"
+          hidden
+        ></div>
+        <div class="profile-row">
+          <label id="profile-label">Plan guidance for</label>
+          <div class="profile-control">
+            <button
+              id="profile-button"
+              class="profile-button"
+              type="button"
+              aria-haspopup="listbox"
+              aria-expanded="false"
+            >
+              <span>Most people</span><span aria-hidden="true">⌄</span>
+            </button>
+            <div
+              id="profile-menu"
+              class="profile-menu"
+              role="listbox"
+              aria-labelledby="profile-label"
+              hidden
+            >
+              <button type="button" role="option" data-value="general">
+                Most people</button
+              ><button type="button" role="option" data-value="asthma">
+                Someone with asthma</button
+              ><button type="button" role="option" data-value="heart_lung">
+                Heart or lung condition</button
+              ><button type="button" role="option" data-value="child_older">
+                A child or older adult</button
+              ><button type="button" role="option" data-value="pregnancy">
+                Pregnancy
+              </button>
+            </div>
+          </div>
+          <span class="privacy-note">Preference isn’t saved.</span>
+        </div>
+      </section>
 
-    <div id="status" class="status" role="status" aria-live="polite">Search a location to see its current outlook.</div>
-    <section id="results" class="results" hidden>
-      <div class="result-heading"><div><p class="eyebrow">AIR OUTLOOK FOR</p><h2 id="location-name">—</h2><p class="updated" id="updated">—</p></div><button id="refresh" class="quiet-button" type="button" title="Refresh data">↻ <span>Refresh</span></button></div>
-      <section id="alerts-card" class="alerts-card" hidden aria-live="polite"><div><p class="eyebrow">LOCAL WEATHER WARNING</p><h3 id="alert-title">Active warning</h3><p id="alert-message"></p></div><a id="alert-source" target="_blank" rel="noreferrer">Official warning ↗</a></section>
-      <section class="weather-now" id="weather-now" aria-label="Current weather"><a class="weather-official-link" target="_blank" rel="noreferrer" aria-label="Open official local forecast">Official local forecast ↗</a><div class="weather-now-main"><div><p class="eyebrow">RIGHT NOW</p><div class="weather-condition" id="weather-condition">—</div><div class="weather-temperature"><span id="current-temperature">—</span><button id="units-toggle" class="units-toggle" type="button" aria-label="Switch to Fahrenheit"><span id="unit-current">°C</span><span class="unit-divider">/</span><span id="unit-next">°F</span></button></div><p class="feels-line">Feels like <span id="feels-like">—</span> · High <span id="today-high">—</span> / Low <span id="today-low">—</span></p></div><div class="weather-glyph" id="weather-glyph" aria-hidden="true">☀</div></div><div class="weather-details"><div><span class="detail-icon">☼</span><small>Sunrise</small><strong id="sunrise">—</strong></div><div><span class="detail-icon">◒</span><small>Sunset</small><strong id="sunset">—</strong></div><div><span class="detail-icon">↗</span><small>Wind</small><strong id="wind">—</strong></div><div><span class="detail-icon">◌</span><small>Humidity</small><strong id="humidity">—</strong></div></div></section>
-      <section class="hourly-weather-card"><div class="forecast-head"><div><p class="eyebrow">HOUR BY HOUR</p><h3>Coming up</h3></div><a class="weather-official-link" target="_blank" rel="noreferrer">Local time · official forecast ↗</a></div><div class="hourly-weather" id="hourly-weather"></div></section>
-      <section class="forecast-card weather-forecast-card"><div class="forecast-head"><div><p class="eyebrow">THE NEXT SEVEN DAYS</p><h3>Temperature forecast</h3></div><div><a class="weather-official-link forecast-source-link" target="_blank" rel="noreferrer">Official forecast ↗</a><div class="segmented" data-active="line"><button type="button" class="active" data-view="line">Line</button><button type="button" data-view="list">List</button></div></div></div><div id="temperature-chart" class="temperature-chart forecast-view"></div><div id="daily-list" class="daily-list forecast-view" hidden></div></section>
-      <div class="dashboard-grid">
-        <article class="aqi-card" id="aqi-card"><div class="aqi-top"><span class="eyebrow">US AIR QUALITY INDEX</span><span class="aqi-icon">✳</span></div><div class="aqi-number" id="aqi">—</div><div class="aqi-label" id="category">—</div><div class="aqi-bar"><span id="aqi-marker"></span></div><div class="aqi-scale"><span>Good</span><span>Moderate</span><span>High</span></div><p id="aqi-advice" class="aqi-advice"></p></article>
-        <article class="guidance-card"><div class="card-heading"><span class="round-icon">☼</span><div><p class="eyebrow">A GENTLE NUDGE</p><h3>Make room to feel good</h3></div></div><ul id="guidance"></ul><p class="tiny-note">Not medical advice. Follow your personal care plan.</p></article>
-        <article class="window-card"><div class="card-heading"><span class="round-icon blue">◷</span><div><p class="eyebrow">A BETTER WINDOW</p><h3>When to head outside</h3></div></div><div id="window-content" class="window-content">—</div><p class="tiny-note">Forecasts are estimates; conditions can change.</p></article>
-        <article class="pollutants-card"><div class="card-heading"><span class="round-icon yellow">◌</span><div><p class="eyebrow">WHAT'S IN THE AIR</p><h3>Pollutant snapshot</h3></div></div><div id="pollutants" class="pollutant-grid"></div><p class="tiny-note">Concentrations reported by the model.</p></article>
+      <div id="status" class="status" role="status" aria-live="polite">
+        Search a location to see its current outlook.
       </div>
-      <article class="forecast-card"><div class="forecast-head"><div><p class="eyebrow">NEXT 24 HOURS</p><h3>Air-quality outlook</h3></div><span class="forecast-badge">Hourly model forecast</span></div><div id="chart" class="chart" aria-label="Hourly air quality forecast chart"></div><div class="chart-legend"><span class="legend-dot"></span> US AQI <span class="chart-caption">Lower is generally better</span></div></article>
-      <p class="data-footnote" id="data-footnote"></p>
-    </section>
+      <section id="results" class="results" hidden>
+        <div class="result-heading">
+          <div>
+            <p class="eyebrow">AIR OUTLOOK FOR</p>
+            <h2 id="location-name">—</h2>
+            <p class="updated" id="updated">—</p>
+          </div>
+          <button
+            id="refresh"
+            class="quiet-button"
+            type="button"
+            title="Refresh data"
+          >
+            ↻ <span>Refresh</span>
+          </button>
+        </div>
+        <section id="alerts-card" class="alerts-card" hidden aria-live="polite">
+          <div>
+            <p class="eyebrow">LOCAL WEATHER WARNING</p>
+            <h3 id="alert-title">Active warning</h3>
+            <p id="alert-message"></p>
+          </div>
+          <a id="alert-source" target="_blank" rel="noreferrer"
+            >Official warning ↗</a
+          >
+        </section>
+        <section
+          class="weather-now"
+          id="weather-now"
+          aria-label="Current weather"
+        >
+          <a
+            class="weather-official-link"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Open official local forecast"
+            >Official local forecast ↗</a
+          >
+          <div class="weather-now-main">
+            <div>
+              <p class="eyebrow">RIGHT NOW</p>
+              <div class="weather-condition" id="weather-condition">—</div>
+              <div class="weather-temperature">
+                <span id="current-temperature">—</span
+                ><button
+                  id="units-toggle"
+                  class="units-toggle"
+                  type="button"
+                  aria-label="Switch to Fahrenheit"
+                >
+                  <span id="unit-current">°C</span
+                  ><span class="unit-divider">/</span
+                  ><span id="unit-next">°F</span>
+                </button>
+              </div>
+              <p class="feels-line">
+                Feels like <span id="feels-like">—</span> · High
+                <span id="today-high">—</span> / Low
+                <span id="today-low">—</span>
+              </p>
+            </div>
+            <div class="weather-glyph" id="weather-glyph" aria-hidden="true">
+              ☀
+            </div>
+          </div>
+          <div class="weather-details">
+            <div>
+              <span class="detail-icon">☼</span><small>Sunrise</small
+              ><strong id="sunrise">—</strong>
+            </div>
+            <div>
+              <span class="detail-icon">◒</span><small>Sunset</small
+              ><strong id="sunset">—</strong>
+            </div>
+            <div>
+              <span class="detail-icon">↗</span><small>Wind</small
+              ><strong id="wind">—</strong>
+            </div>
+            <div>
+              <span class="detail-icon">◌</span><small>Humidity</small
+              ><strong id="humidity">—</strong>
+            </div>
+          </div>
+        </section>
+        <section class="hourly-weather-card">
+          <div class="forecast-head">
+            <div>
+              <p class="eyebrow">HOUR BY HOUR</p>
+              <h3>Coming up</h3>
+            </div>
+            <a class="weather-official-link" target="_blank" rel="noreferrer"
+              >Local time · official forecast ↗</a
+            >
+          </div>
+          <div class="hourly-weather" id="hourly-weather"></div>
+        </section>
+        <section class="forecast-card weather-forecast-card">
+          <div class="forecast-head">
+            <div>
+              <p class="eyebrow">THE NEXT SEVEN DAYS</p>
+              <h3>Temperature forecast</h3>
+            </div>
+            <div>
+              <a
+                class="weather-official-link forecast-source-link"
+                target="_blank"
+                rel="noreferrer"
+                >Official forecast ↗</a
+              >
+              <div class="segmented" data-active="line">
+                <button type="button" class="active" data-view="line">
+                  Line</button
+                ><button type="button" data-view="list">List</button>
+              </div>
+            </div>
+          </div>
+          <div
+            id="temperature-chart"
+            class="temperature-chart forecast-view"
+          ></div>
+          <div id="daily-list" class="daily-list forecast-view" hidden></div>
+        </section>
+        <div class="dashboard-grid">
+          <article class="aqi-card" id="aqi-card">
+            <div class="aqi-top">
+              <span class="eyebrow">US AIR QUALITY INDEX</span
+              ><span class="aqi-icon">✳</span>
+            </div>
+            <div class="aqi-number" id="aqi">—</div>
+            <div class="aqi-label" id="category">—</div>
+            <div class="aqi-bar"><span id="aqi-marker"></span></div>
+            <div class="aqi-scale">
+              <span>Good</span><span>Moderate</span><span>High</span>
+            </div>
+            <p id="aqi-advice" class="aqi-advice"></p>
+          </article>
+          <article class="guidance-card">
+            <div class="card-heading">
+              <span class="round-icon">☼</span>
+              <div>
+                <p class="eyebrow">A GENTLE NUDGE</p>
+                <h3>Make room to feel good</h3>
+              </div>
+            </div>
+            <ul id="guidance"></ul>
+            <p class="tiny-note">
+              Not medical advice. Follow your personal care plan.
+            </p>
+          </article>
+          <article class="window-card">
+            <div class="card-heading">
+              <span class="round-icon blue">◷</span>
+              <div>
+                <p class="eyebrow">A BETTER WINDOW</p>
+                <h3>When to head outside</h3>
+              </div>
+            </div>
+            <div id="window-content" class="window-content">—</div>
+            <p class="tiny-note">
+              Forecasts are estimates; conditions can change.
+            </p>
+          </article>
+          <article class="pollutants-card">
+            <div class="card-heading">
+              <span class="round-icon yellow">◌</span>
+              <div>
+                <p class="eyebrow">WHAT'S IN THE AIR</p>
+                <h3>Pollutant snapshot</h3>
+              </div>
+            </div>
+            <div id="pollutants" class="pollutant-grid"></div>
+            <p class="tiny-note">Concentrations reported by the model.</p>
+          </article>
+        </div>
+        <article class="forecast-card">
+          <div class="forecast-head">
+            <div>
+              <p class="eyebrow">NEXT 24 HOURS</p>
+              <h3>Air-quality outlook</h3>
+            </div>
+            <span class="forecast-badge">Hourly model forecast</span>
+          </div>
+          <div
+            id="chart"
+            class="chart"
+            aria-label="Hourly air quality forecast chart"
+          ></div>
+          <div class="chart-legend">
+            <span class="legend-dot"></span> US AQI
+            <span class="chart-caption">Lower is generally better</span>
+          </div>
+        </article>
+        <p class="data-footnote" id="data-footnote"></p>
+      </section>
 
-    <section class="about" id="about"><div><p class="eyebrow">CLEAR, LIGHTWEIGHT, LOCAL</p><h2>Built to help you plan,<br>not to make a diagnosis.</h2></div><div class="about-copy"><p>Air and weather outlooks use Open-Meteo's public APIs, including modelled air-quality forecasts from CAMS. Search uses Open-Meteo geocoding. Live lookups need an internet connection.</p><p>Your selected coordinates are used to request forecasts and are not saved by this app. Your guidance preference is sent only to the local Python service and is not retained. AirKind calculates categories, lower-AQI hours, and activity guidance. Live values may differ from local monitoring stations.</p><a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noreferrer">Air-quality data & attribution ↗</a> · <a href="https://open-meteo.com/en/docs" target="_blank" rel="noreferrer">Weather data ↗</a></div></section>
-  </main>
-  <footer><a class="brand" href="#top"><span class="brand-mark">A</span> AirKind</a><span>Educational planning aid · Check official local alerts</span><a href="https://worldweather.wmo.int/" target="_blank" rel="noreferrer">WMO Global Weather ↗</a></footer>
-  <script src="/app.js"></script>
-</body>
+      <section class="about" id="about">
+        <div>
+          <p class="eyebrow">CLEAR, LIGHTWEIGHT, LOCAL</p>
+          <h2>Built to help you plan,<br />not to make a diagnosis.</h2>
+        </div>
+        <div class="about-copy">
+          <p>
+            Air and weather outlooks use Open-Meteo's public APIs, including
+            modelled air-quality forecasts from CAMS. Search uses Open-Meteo
+            geocoding. Live lookups need an internet connection.
+          </p>
+          <p>
+            Your selected coordinates are used to request forecasts and are not
+            saved by this app. Your guidance preference is sent only to the
+            local Python service and is not retained. AirKind calculates
+            categories, lower-AQI hours, and activity guidance. Live values may
+            differ from local monitoring stations.
+          </p>
+          <a
+            href="https://open-meteo.com/en/docs/air-quality-api"
+            target="_blank"
+            rel="noreferrer"
+            >Air-quality data & attribution ↗</a
+          >
+          ·
+          <a
+            href="https://open-meteo.com/en/docs"
+            target="_blank"
+            rel="noreferrer"
+            >Weather data ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="#top"><span class="brand-mark">A</span> AirKind</a
+      ><span>Educational planning aid · Check official local alerts</span
+      ><a href="https://worldweather.wmo.int/" target="_blank" rel="noreferrer"
+        >WMO Global Weather ↗</a
+      >
+    </footer>
+    <script src="/app.js"></script>
+  </body>
 </html>
