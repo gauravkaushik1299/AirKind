@@ -2,6 +2,8 @@
 
 AirKind is a Python-backed, full-stack local air-quality and weather planner. Its static responsive frontend searches locations and presents model-based air and weather conditions. Python handles geocoding, provider requests, caching, AQI interpretation, forecast shaping, and best-effort official weather alerts.
 
+**Live app:** [airkind-swart.vercel.app](https://airkind-swart.vercel.app/)
+
 ## Features
 
 - Search cities and towns with selectable location suggestions, or use browser location permission and latitude/longitude.
